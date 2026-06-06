@@ -1,0 +1,85 @@
+{
+  "meta": {
+    "note": "PRD §6.2 — pre-survey + post-survey 문항. Each user-facing text is {ko, en}; display language chosen at runtime."
+  },
+  "pre": [
+    {
+      "id": "llm_knowledge",
+      "type": "radio",
+      "question": {
+        "ko": "LLM(대규모 언어 모델, ChatGPT/Claude 등)에 대한 본인의 지식 수준은?",
+        "en": "How would you rate your knowledge of LLMs (large language models such as ChatGPT/Claude)?"
+      },
+      "options": [
+        {
+          "ko": "LLM이 무엇인지 들어본 적이 없다",
+          "en": "I have never heard of what an LLM is"
+        },
+        {
+          "ko": "용어는 들어봤지만 작동 원리는 잘 모른다",
+          "en": "I have heard the term but don't really know how it works"
+        },
+        {
+          "ko": "주로 웹상의 챗봇 형태로 자주 활용하지만, 그 원리는 잘 모른다",
+          "en": "I often use it as a web chatbot, but don't really know how it works"
+        },
+        {
+          "ko": "토큰 예측·학습 데이터 등 작동 원리를 대략적으로 알고 있다",
+          "en": "I roughly understand how it works (token prediction, training data, etc.)"
+        },
+        {
+          "ko": "아키텍처·학습·한계까지 자세히 이해하고 있다",
+          "en": "I understand it in detail, including architecture, training, and limitations"
+        }
+      ]
+    },
+    {
+      "id": "llm_use_frequency",
+      "type": "radio",
+      "question": {
+        "ko": "LLM 도구(ChatGPT, Claude, Gemini 등)의 사용 빈도는?",
+        "en": "How often do you use LLM tools (ChatGPT, Claude, Gemini, etc.)?"
+      },
+      "options": [
+        {
+          "ko": "사용해 본 적이 없다",
+          "en": "I have never used one"
+        },
+        {
+          "ko": "몇 번 시험삼아 사용해 봤다",
+          "en": "I have tried it a few times"
+        },
+        {
+          "ko": "한 달에 1-2회 정도 사용한다",
+          "en": "I use it about once or twice a month"
+        },
+        {
+          "ko": "일주일에 1-2회 정도 사용한다",
+          "en": "I use it about once or twice a week"
+        },
+        {
+          "ko": "매일 또는 거의 매일 사용한다",
+          "en": "I use it every day or almost every day"
+        }
+      ]
+    }
+  ],
+  "post": [
+    {
+      "id": "expected_ai_accuracy_final",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "question": {
+        "ko": "실험 전체를 돌아봤을 때, 본 AI의 정답률은 몇 %라고 느끼셨나요? (0–100 사이의 정수)",
+        "en": "Looking back on the whole experiment, what percentage of the questions do you feel this AI got correct? (an integer from 0 to 100)"
+      },
+      "placeholder": {
+        "ko": "예: 65",
+        "en": "e.g., 65"
+      }
+    }
+  ]
+}

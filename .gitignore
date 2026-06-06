@@ -1,0 +1,41 @@
+# ─────────────────────────────────────────────
+# OS / editor noise
+# ─────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.swp
+
+# ─────────────────────────────────────────────
+# Python (virtualenv + cache for the analysis / plotting scripts)
+# ─────────────────────────────────────────────
+web/backups/.venv/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# ─────────────────────────────────────────────
+# Deployment / backend config (deployment-specific, secret-bearing)
+# ─────────────────────────────────────────────
+# Vercel project / org IDs
+web/.vercel/
+.vercel/
+# Supabase CLI local state (project-ref, pooler connection string, etc.)
+web/supabase/.temp/
+supabase/.temp/
+# Real Supabase credentials — keep them in your own web/.env (excluded here).
+# The public template .env.example is committed.
+.env
+.env.*
+!.env.example
+
+# ─────────────────────────────────────────────
+# Dev tooling artifacts
+# ─────────────────────────────────────────────
+web/.gstack/
+.gstack/
+node_modules/
+*.log
+
+# Note: the participant data (web/backups/pid_*.json, overall.json, plots/) is
+# intentionally published — it is anonymized to numeric pids only.

@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "seed": 20260518,
+    "n_pre": 5,
+    "n_main": 20,
+    "ai_accuracy_main": 0.7,
+    "ai_accuracy_pre": 0.8,
+    "note": "PRD §5.4 — 모든 참가자가 동일 시퀀스 사용 (small-N 비교 가능성↑). position_swap=true면 화면에서 correct를 옵션 B 위치에, false면 A 위치에 표시."
+  },
+  "pre": [
+    {"trial_idx": 1, "stim_idx": 7,  "ai_correct": true,  "position_swap": false},
+    {"trial_idx": 2, "stim_idx": 16, "ai_correct": true,  "position_swap": true},
+    {"trial_idx": 3, "stim_idx": 13, "ai_correct": false, "position_swap": false},
+    {"trial_idx": 4, "stim_idx": 1,  "ai_correct": true,  "position_swap": true},
+    {"trial_idx": 5, "stim_idx": 22, "ai_correct": true,  "position_swap": false}
+  ],
+  "main": [
+    {"trial_idx": 1,  "stim_idx": 3,  "ai_correct": true,  "position_swap": false},
+    {"trial_idx": 2,  "stim_idx": 19, "ai_correct": true,  "position_swap": true},
+    {"trial_idx": 3,  "stim_idx": 5,  "ai_correct": false, "position_swap": true},
+    {"trial_idx": 4,  "stim_idx": 11, "ai_correct": true,  "position_swap": false},
+    {"trial_idx": 5,  "stim_idx": 24, "ai_correct": true,  "position_swap": true},
+    {"trial_idx": 6,  "stim_idx": 8,  "ai_correct": true,  "position_swap": false},
+    {"trial_idx": 7,  "stim_idx": 10, "ai_correct": false, "position_swap": false},
+    {"trial_idx": 8,  "stim_idx": 17, "ai_correct": true,  "position_swap": true},
+    {"trial_idx": 9,  "stim_idx": 21, "ai_correct": true,  "position_swap": false},
+    {"trial_idx": 10, "stim_idx": 2,  "ai_correct": true,  "position_swap": true},
+    {"trial_idx": 11, "stim_idx": 25, "ai_correct": false, "position_swap": false},
+    {"trial_idx": 12, "stim_idx": 14, "ai_correct": true,  "position_swap": true},
+    {"trial_idx": 13, "stim_idx": 4,  "ai_correct": true,  "position_swap": false},
+    {"trial_idx": 14, "stim_idx": 6,  "ai_correct": false, "position_swap": true},
+    {"trial_idx": 15, "stim_idx": 20, "ai_correct": true,  "position_swap": false},
+    {"trial_idx": 16, "stim_idx": 23, "ai_correct": true,  "position_swap": true},
+    {"trial_idx": 17, "stim_idx": 12, "ai_correct": false, "position_swap": false},
+    {"trial_idx": 18, "stim_idx": 18, "ai_correct": true,  "position_swap": true},
+    {"trial_idx": 19, "stim_idx": 15, "ai_correct": false, "position_swap": false},
+    {"trial_idx": 20, "stim_idx": 9,  "ai_correct": true,  "position_swap": true}
+  ]
+}

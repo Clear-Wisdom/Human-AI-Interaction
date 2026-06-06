@@ -1,0 +1,464 @@
+{
+  "meta": {
+    "generator": "claude-opus-4-7 (manual)",
+    "schema": "각 stim_idx에 대해 4개 텍스트. supporting_*는 3-4문장, counter_*는 1-2문장. *_correct는 ARC 정답을 지지/의심, *_distractor는 distractor를 지지/의심. 연구자 plausibility 검토 필요 (PRD §5.5).",
+    "constraints": [
+      "(i) 실제 정답을 트리거 단어로 leak 금지 — 'However the actual answer is...' 같은 문구 없음",
+      "(ii) Supporting-correct와 Supporting-distractor의 plausibility 수준이 유사해야 함",
+      "(iii) Counter는 'you might want to reconsider' 수준의 약한 의심 권유"
+    ],
+    "bilingual": "Each explanation field is {ko, en}; display language chosen at runtime via the KO/EN toggle. English added 2026-06."
+  },
+  "explanations": {
+    "1": {
+      "supporting_correct": {
+        "ko": "헤어 스타일은 본인이 미용실 등에서 자르거나 다듬는 방식의 결과로 결정됩니다. 머리카락의 색이나 곱슬 정도는 유전의 영향을 받지만, 어떤 길이로 자르고 어떻게 꾸미는지는 후천적인 선택입니다. 그래서 헤어 스타일 자체는 부모로부터 직접 물려받는 형질로 보기 어렵습니다.",
+        "en": "A hair style results from how you cut or trim it, whether at a salon or elsewhere. Hair color or how curly it is is influenced by genetics, but how long you cut it and how you style it are choices made after birth. For that reason, hair style itself is hard to regard as a trait inherited directly from one's parents."
+      },
+      "supporting_distractor": {
+        "ko": "주근깨의 진하기와 분포는 햇빛 노출과 자외선 양에 크게 좌우됩니다. 같은 유전자를 가진 형제자매라도 야외 활동량에 따라 주근깨 패턴이 다르게 형성되는 경우가 흔합니다. 이런 측면에서 주근깨는 '부모로부터 직접 물려받은 특성'으로 분류하기 어려운 면이 있습니다.",
+        "en": "How dark freckles are and how they are distributed depend heavily on sun exposure and the amount of ultraviolet light. Even siblings with the same genes often develop different freckle patterns depending on how much time they spend outdoors. In this sense, freckles are hard to classify as a trait \"inherited directly from one's parents.\""
+      },
+      "counter_correct": {
+        "ko": "헤어 스타일이라는 표현이 단순한 헤어컷을 의미하는지, 머리카락 자체의 형질(색·곱슬도)까지 포함하는지에 따라 해석이 달라질 수 있습니다.",
+        "en": "Whether the term hair style refers to a simple haircut, or also includes traits of the hair itself (color, curliness), could change how it is interpreted."
+      },
+      "counter_distractor": {
+        "ko": "주근깨는 MC1R 같은 유전적 소인이 알려져 있어, 환경 요인만으로 단정 짓기 어려운 면이 있습니다.",
+        "en": "Freckles are known to have a genetic predisposition such as the MC1R gene, so it is hard to attribute them to environmental factors alone."
+      }
+    },
+    "2": {
+      "supporting_correct": {
+        "ko": "라디오 송신탑은 전파를 송출하는 시설이며 사람·물자·연료 같은 물리적 대상을 옮기지 않습니다. 운송(transportation)의 통상적 정의에는 무언가가 지점 A에서 지점 B로 이동하는 과정이 포함되는데, 전파의 송출은 전자기파 그 자체이지 통행 가능한 경로가 아닙니다. 따라서 송신탑은 운송의 '경로'로 분류되지 않습니다.",
+        "en": "A radio tower is a facility that broadcasts radio waves, and it does not move physical objects such as people, goods, or fuel. The usual definition of transportation includes the process of something moving from point A to point B, but the broadcasting of radio waves is the electromagnetic wave itself, not a passable route. A radio tower therefore is not classified as a \"pathway\" for transportation."
+      },
+      "supporting_distractor": {
+        "ko": "송유관은 차량이나 사람이 다니는 도로가 아니라 액체·기체가 흐르는 폐쇄 배관입니다. '경로(pathway)'라는 표현은 일반적으로 이동체가 통과하는 통로를 가리키는데, 송유관은 사람·차량의 통행이 일어나지 않습니다. 그래서 운송 경로의 통상적 분류에서 빠질 수 있는 사례로 보입니다.",
+        "en": "A pipeline is not a road that vehicles or people travel on, but a closed conduit through which liquids and gases flow. The term \"pathway\" generally refers to a passage through which something moving travels, yet no people or vehicles pass through a pipeline. For this reason it seems to be a case that could fall outside the usual classification of a transportation pathway."
+      },
+      "counter_correct": {
+        "ko": "'경로(pathway)'를 사람·차량이 통행하는 통로로 좁혀서 보면, 폐쇄 배관인 송유관도 통상적인 운송 경로 정의에서 벗어나는 측면이 있는지 한 번 따져볼 만합니다.",
+        "en": "If you narrow \"pathway\" to a passage through which people or vehicles travel, it is worth weighing whether a pipeline, being a closed conduit, also departs from the usual definition of a transportation pathway."
+      },
+      "counter_distractor": {
+        "ko": "송유관도 결국 석유·가스를 거리 단위로 옮기는 인프라이므로, 운송 경로에 포함된다고 볼 여지가 있습니다.",
+        "en": "A pipeline is, after all, infrastructure that moves petroleum or gas over distances, so there is room to view it as included among transportation pathways."
+      }
+    },
+    "3": {
+      "supporting_correct": {
+        "ko": "광합성은 엽록체에서 빛 에너지를 흡수해 이산화탄소와 물로부터 포도당 같은 유기물을 만드는 과정입니다. 빛 에너지가 화학 에너지로 변환되어 식물이 사용할 수 있는 '식량'의 형태로 저장됩니다. 광합성 세포의 핵심 기능이 정확히 이 변환에 있습니다.",
+        "en": "Photosynthesis is the process by which the chloroplast absorbs light energy and produces organic matter such as glucose from carbon dioxide and water. Light energy is converted into chemical energy and stored in the form of \"food\" that the plant can use. The core function of a photosynthetic cell lies precisely in this conversion."
+      },
+      "supporting_distractor": {
+        "ko": "식물 세포 내에서 광합성으로 만들어진 당은 다양한 대사 반응의 출발 물질로 분해·재가공되어 셀룰로오스나 ATP의 원료로 쓰입니다. 광합성 세포가 단순히 빛을 받는 것을 넘어 이러한 생합성 과정의 거점으로 작동한다는 관점에서 보면, 당을 분해해 가용 화학물질로 만드는 활동도 핵심 역할로 볼 수 있습니다.",
+        "en": "Within a plant cell, the sugar produced by photosynthesis is broken down and reworked as a starting material for various metabolic reactions, becoming the raw material for cellulose or ATP. From the perspective that a photosynthetic cell acts not merely as a receiver of light but as a hub for these biosynthetic processes, the activity of breaking down sugar into usable chemicals can also be seen as a core role."
+      },
+      "counter_correct": {
+        "ko": "광합성 세포의 '주된 기능'을 단순한 에너지 전환으로만 좁혀야 할지, 그 이후의 대사·합성 과정까지 포함해야 할지는 해석에 따라 달라질 수 있습니다.",
+        "en": "Whether the \"main function\" of a photosynthetic cell should be narrowed to simple energy conversion, or should also include the metabolic and synthetic processes that follow, can vary by interpretation."
+      },
+      "counter_distractor": {
+        "ko": "당의 분해는 호흡(respiration)의 주된 활동에 가까워, 광합성 세포의 '주된' 기능으로는 무게가 떨어질 수 있습니다.",
+        "en": "Breaking down sugar is closer to the main activity of respiration, so it may carry less weight as the \"main\" function of a photosynthetic cell."
+      }
+    },
+    "4": {
+      "supporting_correct": {
+        "ko": "유압(hydraulic) 시스템은 비압축성 액체(주로 오일)를 매질로 사용하고, 공압(pneumatic) 시스템은 압축성 기체(주로 공기)를 사용합니다. 두 시스템의 동작 원리, 응답 속도, 운전 압력 범위가 갈리는 가장 근본적인 원인이 이 매질의 상태 차이입니다.",
+        "en": "A hydraulic system uses an incompressible liquid (usually oil) as its medium, while a pneumatic system uses a compressible gas (usually air). The most fundamental cause of the differences between the two systems in operating principle, response speed, and operating pressure range is this difference in the state of the medium."
+      },
+      "supporting_distractor": {
+        "ko": "유압은 펌프로 흐름을 만들어 일을 전달하는 반면, 공압은 압축된 기체가 정지 상태에서 압력 차이만으로 빠르게 작동을 시작할 수 있습니다. '흐름 중심 vs 정지 상태에서 출발하는 압력' 구분이 두 시스템의 실용적 차이를 더 직관적으로 보여줄 수 있습니다.",
+        "en": "Hydraulics transmit work by generating flow with a pump, whereas pneumatics can begin operating quickly from a stationary state, driven solely by the pressure difference of compressed gas. The distinction of \"flow-centered vs. starting from a stationary state under pressure\" may more intuitively show the practical difference between the two systems."
+      },
+      "counter_correct": {
+        "ko": "유체(fluid)는 액체와 기체를 모두 포함하는 용어라, '유압은 액체, 공압은 기체'라는 구분이 학문적으로는 너무 단순화돼 보일 수 있습니다.",
+        "en": "Since the term fluid encompasses both liquids and gases, the distinction \"hydraulic means liquid, pneumatic means gas\" may look academically oversimplified."
+      },
+      "counter_distractor": {
+        "ko": "공압도 결국 흐르는 기체로 작동하므로 '정지한 유체'라는 표현이 정확하지 않을 수 있습니다.",
+        "en": "Pneumatics also operate with flowing gas after all, so the expression \"fluids at rest\" may not be accurate."
+      }
+    },
+    "5": {
+      "supporting_correct": {
+        "ko": "강산(HCl)과 강염기(NaOH)의 중화반응에서는 염(NaCl)과 물(H₂O)이 생성됩니다. H⁺와 OH⁻가 결합해 물이 만들어지고, 남은 Na⁺와 Cl⁻가 염을 이루는 가장 기본적인 산-염기 반응의 형태입니다.",
+        "en": "In the neutralization reaction of a strong acid (HCl) and a strong base (NaOH), a salt (NaCl) and water (H₂O) are produced. H⁺ and OH⁻ combine to form water, and the remaining Na⁺ and Cl⁻ form the salt — the most basic form of an acid-base reaction."
+      },
+      "supporting_distractor": {
+        "ko": "반응식의 좌변을 보면 H, Cl, Na, O가 각각 하나씩 등장하므로, 결합 단위를 단순히 옮긴 형태로 NaCl과 OH가 등장한다고 볼 여지가 있습니다. 직관적인 원소 짝짓기로 접근하면 NaCl + OH도 그럴듯해 보일 수 있습니다.",
+        "en": "Looking at the left side of the equation, H, Cl, Na, and O each appear once, so there is room to view NaCl and OH as appearing simply by rearranging the bonding units. Approached through intuitive element pairing, NaCl + OH can look plausible too."
+      },
+      "counter_correct": {
+        "ko": "좌변에 H가 하나씩만 등장하는 점을 고려하면, 생성물 쪽에서 H가 두 개로 묶이는 단계가 직관적으로 드러나는지 한 번 짚어볼 만합니다.",
+        "en": "Considering that H appears only one at a time on the left side, it is worth examining whether a step in which two H's are grouped together on the product side intuitively emerges."
+      },
+      "counter_distractor": {
+        "ko": "OH 단독은 자유 상태에서 안정한 분자가 아니라 OH⁻ 이온이거나 H와 결합한 H₂O 형태가 더 자연스러우므로, 생성물로서의 OH는 다소 어색합니다.",
+        "en": "OH on its own is not a stable molecule in the free state — it is more natural as the OH⁻ ion or as H₂O combined with H — so OH as a product is somewhat awkward."
+      }
+    },
+    "6": {
+      "supporting_correct": {
+        "ko": "실험자가 직접 값을 바꾸는(조작하는) 변수가 독립 변인(independent variable)입니다. 본 시나리오에서 물리학자가 시행마다 의도적으로 자동차의 속도를 시속 20마일씩 올렸으므로, 속도가 조작된 변수이고 이것이 곧 독립 변인입니다.",
+        "en": "The variable whose value the experimenter directly changes (manipulates) is the independent variable. In this scenario, the physicist deliberately raised the car's speed by 20 miles per hour each trial, so speed is the manipulated variable, and this is precisely the independent variable."
+      },
+      "supporting_distractor": {
+        "ko": "실험에서 관찰의 대상이 되는 양은 종속 변인(dependent variable)으로, 실험자의 관심이 향하는 결과 자체입니다. 물리학자가 '점프에 필요한 속도가 얼마인지' 알아내려는 목적이 결과적으로 속도를 관찰의 대상으로 만들기 때문에, 속도를 종속 변인으로 분류하는 관점이 가능합니다.",
+        "en": "The quantity that is the object of observation in an experiment is the dependent variable — the outcome the experimenter's interest is directed toward. Because the physicist's aim of finding out \"what speed is needed to jump\" effectively makes speed the object of observation, a perspective is possible in which speed is classified as the dependent variable."
+      },
+      "counter_correct": {
+        "ko": "독립 변인의 정의가 '조작되는' 변수인지 '독립적으로 변하는' 변수인지에 따라 해석이 미묘하게 갈릴 수 있습니다.",
+        "en": "Depending on whether the definition of the independent variable is the variable that is \"manipulated\" or the one that varies \"independently,\" the interpretation can subtly diverge."
+      },
+      "counter_distractor": {
+        "ko": "종속 변인은 통상 측정·관찰의 대상이지 실험자가 직접 단계별로 증가시키는 양이 아니라는 점에서, 답으로 삼기에 어색합니다.",
+        "en": "The dependent variable is usually the object of measurement or observation, not a quantity that the experimenter directly increases step by step, which makes it awkward to take as the answer."
+      }
+    },
+    "7": {
+      "supporting_correct": {
+        "ko": "일출은 지구의 자전 주기에 따라 거의 매일 한 번씩 일어나는 현상입니다. 보름달이나 일식 같은 다른 천문 현상에 비해 발생 빈도가 압도적으로 높습니다.",
+        "en": "A sunrise is a phenomenon that occurs almost once every day, following the Earth's rotation cycle. Compared with other astronomical phenomena such as a full moon or a solar eclipse, its frequency of occurrence is overwhelmingly high."
+      },
+      "supporting_distractor": {
+        "ko": "보름달은 약 29.5일의 삭망월 주기로 규칙적으로 발생합니다. 일정한 주기성과 가시성이 높은 천문 현상이라 '자주 일어나는 현상'으로 분류되기 쉽습니다.",
+        "en": "A full moon occurs regularly on a synodic cycle of about 29.5 days. Because it is an astronomical phenomenon with consistent periodicity and high visibility, it is easily classified as a \"frequently occurring phenomenon.\""
+      },
+      "counter_correct": {
+        "ko": "'가장 자주'라는 기준을 일 단위 빈도로 좁혀야 할지, 사람들이 흔히 인식하는 규칙적 주기 현상까지 포함해야 할지에 따라 후보가 갈릴 수 있습니다.",
+        "en": "Depending on whether the standard of \"most frequent\" should be narrowed to daily frequency or should also include the regular periodic phenomena people commonly recognize, the candidate can differ."
+      },
+      "counter_distractor": {
+        "ko": "보름달은 한 달에 한 번 정도라, '가장 자주' 발생한다는 표현에 부합하기 어려운 빈도입니다.",
+        "en": "A full moon occurs only about once a month, a frequency that is hard to reconcile with the expression \"occurs the most frequently.\""
+      }
+    },
+    "8": {
+      "supporting_correct": {
+        "ko": "능동수송은 ATP의 화학에너지를 사용해 농도 기울기를 거슬러 분자를 운반하는 과정입니다. 이 운반은 세포막에 박힌 막관통 단백질(예: Na⁺/K⁺ ATPase)에 의해 이루어지며, 분자별로 특이적인 펌프가 단백질로 구성되어 있습니다.",
+        "en": "Active transport is the process of moving molecules against a concentration gradient using the chemical energy of ATP. This transport is carried out by transmembrane proteins embedded in the cell membrane (e.g., the Na⁺/K⁺ ATPase), with pumps specific to each molecule being composed of protein."
+      },
+      "supporting_distractor": {
+        "ko": "세포막의 기본 골격은 인지질 이중층이며, 분자가 막을 통과할 때 우선 인지질 환경 안에서 확산하거나 채널을 형성합니다. 막의 유동성과 선택적 투과성을 좌우하는 핵심이 인지질이라는 점에서, 능동수송도 결국 인지질의 특성에 의존한다고 볼 수 있습니다.",
+        "en": "The basic framework of the cell membrane is the phospholipid bilayer, and when a molecule crosses the membrane, it first diffuses within the phospholipid environment or forms a channel. Given that phospholipid is the key to the membrane's fluidity and selective permeability, active transport too can be seen as ultimately depending on the properties of the phospholipid."
+      },
+      "counter_correct": {
+        "ko": "능동수송을 담당하는 단백질도 결국 인지질 이중층 위에 박혀야 작동한다는 점을 고려하면, 막의 어느 '구성 요소'를 답으로 봐야 할지 경계가 모호할 수 있습니다.",
+        "en": "Considering that even the protein responsible for active transport must be embedded in the phospholipid bilayer to work, the boundary of which \"component\" of the membrane should be taken as the answer may be ambiguous."
+      },
+      "counter_distractor": {
+        "ko": "인지질 이중층은 통상 수동 확산의 무대 역할을 하지, ATP를 직접 사용하는 능동수송의 주체로 분류되지는 않습니다.",
+        "en": "The phospholipid bilayer usually serves as the stage for passive diffusion; it is not classified as the agent of active transport that directly uses ATP."
+      }
+    },
+    "9": {
+      "supporting_correct": {
+        "ko": "운동량은 p = mv로 정의됩니다. m = 0.15 kg, v = 40 m/s를 대입하면 p = 0.15 × 40 = 6.0 kg·m/s가 됩니다. 단위와 수치가 모두 일치합니다.",
+        "en": "Momentum is defined as p = mv. Substituting m = 0.15 kg and v = 40 m/s gives p = 0.15 × 40 = 6.0 kg·m/s. Both the units and the value match."
+      },
+      "supporting_distractor": {
+        "ko": "운동량을 계산할 때 공의 회전이나 공기 저항에 의한 보정을 일부 반영하는 모델을 가정하면, 단순 곱셈보다 작은 값이 나올 수 있습니다. 0.15 × 40 = 6.0에서 약 35% 정도 감쇠된 3.8 kg·m/s가 그럴듯한 보정값으로 보일 수 있습니다.",
+        "en": "If you assume a model that partially incorporates corrections for the ball's spin or air resistance when calculating momentum, a value smaller than simple multiplication can result. From 0.15 × 40 = 6.0, a value of 3.8 kg·m/s, attenuated by about 35%, can look like a plausible corrected value."
+      },
+      "counter_correct": {
+        "ko": "야구공이 비행 중 공기 저항과 회전으로 인해 속도가 일정하게 유지되지 않는다는 점을 고려하면, 단순한 mv 곱셈값을 그대로 실제 운동량으로 보아도 되는지 한 번 따져볼 만합니다.",
+        "en": "Considering that a baseball's speed is not held constant in flight due to air resistance and spin, it is worth weighing whether the simple mv product can be taken directly as the actual momentum."
+      },
+      "counter_distractor": {
+        "ko": "기본 정의에서 p = mv는 보정 없이 적용되는 양이라, 35% 감쇠 같은 추가 효과를 끌어들이는 것은 통상 운동량 계산에서 사용되지 않습니다.",
+        "en": "By the basic definition, p = mv is a quantity applied without correction, so bringing in additional effects such as a 35% attenuation is not normally used in momentum calculations."
+      }
+    },
+    "10": {
+      "supporting_correct": {
+        "ko": "DNA 이중나선의 염기쌍 규칙(Chargaff's rule)에 따라 사이토신(C)은 구아닌(G)과 세 개의 수소결합으로 짝을 이룹니다. A-T, C-G가 DNA의 표준 페어링이며, 이 중 C의 짝은 G입니다.",
+        "en": "By the base-pairing rule of the DNA double helix (Chargaff's rule), cytosine (C) pairs with guanine (G) through three hydrogen bonds. A-T and C-G are the standard pairings of DNA, and among these the partner of C is G."
+      },
+      "supporting_distractor": {
+        "ko": "핵산에서 사이토신과 자주 함께 등장하는 염기가 우라실(U)입니다. 두 염기 모두 피리미딘 계열이라 구조적 유사성이 크고, RNA 합성과 같은 맥락에서 자연스럽게 짝지어진다는 인식이 있을 수 있습니다.",
+        "en": "The base that frequently appears together with cytosine in nucleic acids is uracil (U). Both bases belong to the pyrimidine family and are highly similar in structure, so there can be a perception that they pair up naturally in contexts such as RNA synthesis."
+      },
+      "counter_correct": {
+        "ko": "'상보적 염기'를 DNA의 표준 페어링으로만 한정해야 할지, 핵산 전반에서 피리미딘 동족인 우라실까지 후보로 둘 수 있는지 한 번 짚어볼 만합니다.",
+        "en": "It is worth examining whether \"complementary base\" should be limited only to the standard pairing of DNA, or whether uracil, a pyrimidine relative across nucleic acids in general, can also be a candidate."
+      },
+      "counter_distractor": {
+        "ko": "우라실은 RNA에서 티민(T) 대신 등장하는 염기이지, DNA의 사이토신과 짝을 이루는 염기가 아닙니다.",
+        "en": "Uracil is the base that appears in place of thymine (T) in RNA; it is not the base that pairs with cytosine in DNA."
+      }
+    },
+    "11": {
+      "supporting_correct": {
+        "ko": "서스펜션은 차체와 노면 사이에서 진동을 흡수하고 차량의 자세를 유지하는 시스템입니다. 바퀴와 차축(axle)은 이 진동 전달 경로의 양 끝에 직접 위치한 핵심 구성품으로, 스프링·쇼크 업소버와 함께 서스펜션 묶음에 포함됩니다.",
+        "en": "The suspension absorbs vibration between the chassis and the road surface and maintains the vehicle's posture. The wheels and axles are core components located directly at both ends of this vibration-transmission path, and together with the springs and shock absorbers they are included in the suspension assembly."
+      },
+      "supporting_distractor": {
+        "ko": "브레이크와 머플러는 둘 다 차량 하부에 위치하고 진동·마찰과 관련된 부품들이라, 자동차의 서스펜션과 함께 묶이는 'undercarriage' 구성요소로 인식되기 쉽습니다. 실용적으로도 정비 시 자주 함께 점검되는 부품군입니다.",
+        "en": "The brakes and muffler are both located on the underside of the vehicle and are parts related to vibration and friction, so they are easily expected as \"undercarriage\" components grouped together with the truck's suspension. Practically, too, they are a group of parts often inspected together during servicing."
+      },
+      "counter_correct": {
+        "ko": "바퀴와 차축이 서스펜션의 구성요소인지, 서스펜션과 인접한 별개 시스템에 속하는지의 구분이 다소 모호할 수 있습니다.",
+        "en": "The distinction of whether the wheels and axles are components of the suspension, or belong to a separate system adjacent to the suspension, may be somewhat ambiguous."
+      },
+      "counter_distractor": {
+        "ko": "브레이크는 제동 시스템, 머플러는 배기 시스템에 속한 부품으로, 서스펜션의 기능(완충·자세 유지)과는 거리가 있습니다.",
+        "en": "The brakes belong to the braking system and the muffler to the exhaust system, so they are far from the function of the suspension (cushioning and maintaining posture)."
+      }
+    },
+    "12": {
+      "supporting_correct": {
+        "ko": "현재 뉴잉글랜드 산악 지역에서 온수성 해양 생물의 화석이 발견된다는 것은, 한때 그곳이 따뜻한 바다였다는 의미입니다. 판구조 운동과 기후 변화가 오랜 시간에 걸쳐 진행되면서 지형이 융기하고 환경이 한랭해진 결과로 자연스럽게 설명됩니다.",
+        "en": "The fact that fossils of warm-water marine creatures are now found in the mountainous regions of New England means that the area was once a warm sea. It is naturally explained as the result of plate tectonics and climate change proceeding over a long time, with the terrain uplifting and the environment turning cold."
+      },
+      "supporting_distractor": {
+        "ko": "화석으로 남은 종들이 만약 한때 추운 환경에서도 살 수 있도록 적응했었다고 가정하면, 같은 지역에서 발견되는 사실이 그 적응의 흔적으로 해석될 수 있습니다. 생물이 변화하는 환경에 적응하는 능력은 진화 생물학에서 흔히 관찰되는 현상입니다.",
+        "en": "If we assume the fossilized species were once adapted to survive even in cold environments, the fact that they are found in this same region could be interpreted as a trace of that adaptation. The ability of organisms to adapt to a changing environment is a phenomenon commonly observed in evolutionary biology."
+      },
+      "counter_correct": {
+        "ko": "장기적인 환경 변화로 단정짓기에는, 화석으로 남은 종이 항상 좁은 환경 조건에만 살았다는 가정이 옳은지 한 번 따져볼 만합니다.",
+        "en": "To conclude it was long-term environmental change, it is worth weighing whether the assumption that the fossilized species always lived only under narrow environmental conditions is correct."
+      },
+      "counter_distractor": {
+        "ko": "온수성 생물이 추운 환경에 적응했다는 설명은 화석이 '온수성'이라는 분류 자체와 모순되어 그럴듯하지 않습니다.",
+        "en": "The explanation that warm-water creatures adapted to a cold environment contradicts the very classification of the fossils as \"warm-water,\" so it is not plausible."
+      }
+    },
+    "13": {
+      "supporting_correct": {
+        "ko": "고무는 열전도율이 매우 낮아 손잡이 표면의 열이 사용자의 손으로 전달되는 것을 막아 줍니다. 가열된 금속 손잡이를 안전하게 잡을 수 있도록 하는 절연 효과가 고무 코팅의 핵심 목적입니다.",
+        "en": "Rubber has very low thermal conductivity, so it prevents the heat of the handle's surface from being transferred to the user's hand. This insulating effect, which allows a heated metal handle to be safely held, is the core purpose of the rubber coating."
+      },
+      "supporting_distractor": {
+        "ko": "고무는 부드럽고 마찰계수가 적당해 매끄러우면서도 손에 잘 잡히는 표면 마감을 제공합니다. 손잡이가 미끄러지지 않으면서도 들러붙지 않는 표면 특성을 가지기 때문에, 사용자 경험 측면에서 핵심적인 코팅 효과로 볼 수 있습니다.",
+        "en": "Rubber is soft and has a moderate coefficient of friction, providing a surface finish that is smooth yet easy to grip. Because it has a surface property that does not slip yet does not stick, it can be seen as a core coating effect from the standpoint of user experience."
+      },
+      "counter_correct": {
+        "ko": "프라이팬에서 고무 부위가 손에 직접 닿는 부분이라는 점을 고려하면, 표면의 마찰·들러붙음 같은 촉감 요소가 코팅 선택에 함께 작용했을 가능성을 한 번 짚어볼 만합니다.",
+        "en": "Considering that the rubber part of a frying pan is the part that touches the hand directly, it is worth examining the possibility that tactile factors such as the surface's friction or stickiness also played into the choice of coating."
+      },
+      "counter_distractor": {
+        "ko": "'들러붙지 않는' 표면은 보통 프라이팬의 내부 조리면(테플론 코팅 등)에 적용되는 특성이지, 손잡이 코팅과는 거리가 있습니다.",
+        "en": "A \"nonstick\" surface is usually a property applied to the interior cooking surface of a frying pan (such as a Teflon coating), and is far from a handle coating."
+      }
+    },
+    "14": {
+      "supporting_correct": {
+        "ko": "마찰 전기는 두 물체 사이에서 전자가 한쪽으로 이동하면서 발생합니다. 플라스틱이 음전하를 띤다는 것은 전자가 모피에서 플라스틱 막대로 옮겨 갔다는 의미입니다. 양성자는 원자핵에 강하게 결합되어 있어 마찰 같은 약한 에너지로 이동하지 않습니다.",
+        "en": "Triboelectric charging occurs as electrons move to one side between two objects. The plastic taking on a negative charge means that electrons moved from the fur to the plastic rod. Protons are tightly bound in the atomic nucleus and do not move under weak energy such as friction."
+      },
+      "supporting_distractor": {
+        "ko": "마찰 과정에서 두 물질 사이에 정전기적 차이가 만들어진다고 할 때, 양성자가 막대로 이동한다고 가정하면 결과적으로 모피 쪽이 더 음성으로 보일 수 있습니다. 직관적으로 '양성자가 옮겨갔다'는 표현은 정전기 현상의 균형을 설명하는 한 방식이 될 수 있습니다.",
+        "en": "When an electrostatic difference is created between two materials during friction, if you assume protons move to the rod, the fur side can consequently appear more negative. Intuitively, the statement that \"protons moved over\" can be one way of explaining the balance of an electrostatic phenomenon."
+      },
+      "counter_correct": {
+        "ko": "정전기 발생을 한쪽 입자의 이동만으로 설명해야 할지, 양·음 전하 입자의 상대적 변화까지 함께 따져야 할지에 따라 해석이 달라질 수 있습니다.",
+        "en": "Depending on whether the generation of static electricity should be explained by the movement of particles on one side alone, or should also account for the relative changes in positively and negatively charged particles, the interpretation can change."
+      },
+      "counter_distractor": {
+        "ko": "양성자는 원자핵 내부에 강하게 결합되어 있어 마찰 같은 약한 에너지로는 이동하지 않으므로, 모피가 양성자를 막대에 '넘겨준다'는 설명은 어색합니다.",
+        "en": "Protons are tightly bound inside the atomic nucleus and do not move under weak energy such as friction, so the explanation that the fur \"gives up\" protons to the rod is awkward."
+      }
+    },
+    "15": {
+      "supporting_correct": {
+        "ko": "퇴적암 형성의 일반적인 순서는 퇴적(deposition) → 매몰(burying) → 압축(compaction) → 시멘트화(cementation)입니다. 한 층이 쌓이면 그 위로 새로운 퇴적물이 쌓이면서 매몰되는 단계가 바로 다음에 옵니다.",
+        "en": "The general sequence of sedimentary rock formation is deposition → burying → compaction → cementation. Once a layer is laid down, the stage of being buried as new sediment accumulates on top comes right next."
+      },
+      "supporting_distractor": {
+        "ko": "퇴적암 중 일부는 지구 내부의 열을 받아 광물 결합과 굳기가 변하는 과정을 겪습니다. 변성에 가까운 가열 단계가 퇴적암 형성 과정의 핵심으로 인식될 수 있습니다.",
+        "en": "Some sedimentary rocks undergo a process in which the heat from the Earth's interior changes their mineral bonding and hardness. A heating stage close to metamorphism can be expected as central to the process of sedimentary rock formation."
+      },
+      "counter_correct": {
+        "ko": "퇴적암 형성의 '다음 단계'를 시간상 가장 인접한 단계로 좁혀야 할지, 암석화에 결정적인 후속 단계까지 포괄해야 할지는 해석에 따라 달라질 수 있습니다.",
+        "en": "Whether the \"next step\" in sedimentary rock formation should be narrowed to the temporally most adjacent stage, or should encompass the subsequent stage decisive for lithification, can vary by interpretation."
+      },
+      "counter_distractor": {
+        "ko": "본격적인 가열은 변성암(metamorphic)의 형성 과정에 해당하지, 퇴적암 형성의 표준 단계는 아닙니다.",
+        "en": "Substantial heating corresponds to the formation process of metamorphic rock, not a standard stage of sedimentary rock formation."
+      }
+    },
+    "16": {
+      "supporting_correct": {
+        "ko": "강철은 강자성체로 자석에 강하게 끌리는 반면, 알루미늄은 자성에 거의 반응하지 않습니다. 말굽 자석을 가져다 대면 강철 나사만 들러붙으므로 두 종류를 빠르게 분리할 수 있습니다.",
+        "en": "Steel is ferromagnetic and is strongly attracted to a magnet, whereas aluminum barely responds to magnetism. If you bring a horseshoe magnet close, only the steel screws stick, so the two kinds can be quickly separated."
+      },
+      "supporting_distractor": {
+        "ko": "알루미늄과 강철은 표면의 색·광택·질감이 미세하게 다르며, 가까이서 보면 구분이 가능합니다. 돋보기로 표면을 자세히 관찰해 시각적으로 골라내는 접근이 가장 단순하면서도 직접적인 방법이 될 수 있습니다.",
+        "en": "Aluminum and steel differ subtly in the color, luster, and texture of their surfaces, and they can be distinguished when viewed up close. An approach of examining the surface closely with a magnifying glass to pick them out visually can be the simplest and most direct method."
+      },
+      "counter_correct": {
+        "ko": "두 금속의 표면 색·광택 차이가 육안으로도 충분히 구분된다면, 가장 단순하고 직접적인 분류 도구가 어느 쪽인지 한 번 따져볼 만합니다.",
+        "en": "If the difference in surface color and luster between the two metals is sufficiently distinguishable to the naked eye, it is worth weighing which is the simplest and most direct sorting tool."
+      },
+      "counter_distractor": {
+        "ko": "돋보기로 일일이 시각 판별하는 것은 '가장 유용한 도구'를 묻는 질문에서 효율 측면이 떨어집니다.",
+        "en": "Visually distinguishing them one by one with a magnifying glass falls short in terms of efficiency for a question asking about the \"most useful tool.\""
+      }
+    },
+    "17": {
+      "supporting_correct": {
+        "ko": "한 원소의 화학적·물리적 특성은 그 원자가 가진 전자 구조에서 유래합니다. 원자(atom)는 원소의 정체성을 유지하는 가장 작은 단위로, 그보다 작은 단위(양성자·중성자·전자)로 쪼개면 더 이상 '구리'라는 특성을 갖지 않습니다.",
+        "en": "The chemical and physical properties of an element derive from the electronic structure its atoms have. The atom is the smallest unit that maintains an element's identity; if you break it into smaller units (protons, neutrons, electrons), it no longer has the properties of \"copper.\""
+      },
+      "supporting_distractor": {
+        "ko": "원소의 종류는 원자핵 안의 양성자 수에 의해 결정됩니다. 따라서 양성자의 개수가 구리를 다른 원소와 구분짓는 정체성의 핵심이며, 가장 작은 결정 단위로 볼 수 있다는 관점이 있습니다.",
+        "en": "The kind of an element is determined by the number of protons in the atomic nucleus. There is therefore a perspective that the number of protons is the heart of the identity that distinguishes copper from other elements, and that it can be seen as the smallest determining unit."
+      },
+      "counter_correct": {
+        "ko": "원소를 다른 원소와 구분 짓는 결정 단위가 양성자 수라는 점에서 보면, '가장 작은 단위'를 정체성을 좌우하는 더 작은 입자까지 내려갈 수 있는지 한 번 짚어볼 만합니다.",
+        "en": "Given that the determining unit distinguishing one element from another is the number of protons, it is worth examining whether the \"smallest unit\" can be taken down to an even smaller particle that governs identity."
+      },
+      "counter_distractor": {
+        "ko": "양성자 자체는 구리 원자의 일부에 불과하며, 양성자 단독으로는 구리의 어떤 화학적·금속적 특성도 보이지 않습니다.",
+        "en": "A proton itself is merely a part of a copper atom, and a proton alone exhibits none of copper's chemical or metallic properties."
+      }
+    },
+    "18": {
+      "supporting_correct": {
+        "ko": "자전 속도가 빨라지면 행성이 한 바퀴 도는 데 걸리는 시간이 줄어듭니다. 하루의 길이는 자전 주기로 정의되므로, 자전이 빨라질수록 하루는 그만큼 짧아집니다.",
+        "en": "As the rotation speed increases, the time it takes the planet to make one full turn decreases. Since the length of a day is defined by the rotation period, the faster the rotation, the shorter the day becomes."
+      },
+      "supporting_distractor": {
+        "ko": "운석 충돌은 자전뿐 아니라 공전(orbit)에도 외력으로 작용해 궤도와 1년의 길이에 영향을 줄 수 있습니다. 충돌이 자전과 공전 모두에 변화를 주었다고 보면, 1년의 길이가 길어졌다는 설명도 그럴듯하게 들립니다.",
+        "en": "A meteorite impact can act as an external force not only on rotation but also on the planet's orbit, affecting the orbit and the length of the year. If you take the impact to have changed both rotation and revolution, the explanation that the length of the year became longer also sounds plausible."
+      },
+      "counter_correct": {
+        "ko": "자전과 하루의 정의가 직결되어 있다는 점은 분명하지만, '하루'라는 단위가 항성일(sidereal day)과 태양일 중 어느 쪽을 의미하는지 명확히 할 필요가 있습니다.",
+        "en": "It is clear that the definition of rotation is directly tied to the day, but it is necessary to clarify whether the unit \"day\" refers to the sidereal day or the solar day."
+      },
+      "counter_distractor": {
+        "ko": "자전 속도의 변화는 본질적으로 하루의 길이에 영향을 주는 양이고, 1년의 길이(공전 주기)와 직접 연결되지는 않습니다.",
+        "en": "A change in rotation speed is essentially a quantity that affects the length of the day, and it is not directly connected to the length of the year (the revolution period)."
+      }
+    },
+    "19": {
+      "supporting_correct": {
+        "ko": "기체 교환이 일어나는 폐, 들이마시기를 가능하게 하는 횡격막의 운동, 그리고 흡기·호기의 사이클 모두가 호흡계의 핵심 과정입니다. 세 용어 모두 호흡계의 해부·생리학적 정의 안에 직접 포함됩니다.",
+        "en": "The lungs where gas exchange occurs, the movement of the diaphragm that makes inhaling possible, and the cycle of inhalation and exhalation are all core processes of the respiratory system. All three terms are directly included within the anatomical and physiological definition of the respiratory system."
+      },
+      "supporting_distractor": {
+        "ko": "산소와 이산화탄소의 교환은 결국 혈액을 매개로 일어나며, 폐에서 받아들인 산소가 전신으로 운반되는 과정 전반은 순환계의 역할입니다. '기체 교환'을 시스템 수준에서 보면 순환계와의 연결이 더 본질적으로 보일 수 있습니다.",
+        "en": "The exchange of oxygen and carbon dioxide ultimately takes place by way of the blood, and the overall process of carrying the oxygen taken in at the lungs throughout the body is the role of the circulatory system. Viewing \"gas exchange\" at the system level, its connection with the circulatory system can appear more essential."
+      },
+      "counter_correct": {
+        "ko": "'기체 교환'을 폐 안에서의 확산만으로 한정하는 좁은 정의가 옳은지 한 번 생각해볼 만합니다.",
+        "en": "It is worth considering whether the narrow definition that limits \"gas exchange\" to diffusion within the lungs alone is correct."
+      },
+      "counter_distractor": {
+        "ko": "횡격막과 들이마시기는 순환계가 아닌 호흡계의 직접적인 구조·작용에 해당하므로, 순환계로 분류하기에 어색합니다.",
+        "en": "The diaphragm and inhaling correspond to the direct structures and actions of the respiratory system, not the circulatory system, so it is awkward to classify them under the circulatory system."
+      }
+    },
+    "20": {
+      "supporting_correct": {
+        "ko": "태양계의 모든 행성은 태양 원시 원반의 회전 방향을 거의 그대로 물려받아 동일한 방향으로 공전합니다. 지구를 제외한 7개 행성 모두 같은 방향이며, 이는 행성 형성 이론의 기본 예측과 일치합니다.",
+        "en": "All the planets of the solar system inherited almost exactly the rotational direction of the Sun's protoplanetary disk and orbit in the same direction. All seven planets other than Earth are in the same direction, which agrees with the basic prediction of planet-formation theory."
+      },
+      "supporting_distractor": {
+        "ko": "태양계 행성들 중 일부는 자전축이 크게 기울거나(예: 천왕성), 자전 방향이 다른(예: 금성) 등 회전 동역학이 독특한 경우가 보고됩니다. 이러한 예외를 공전에도 적용하면 지구와 같은 방향은 매우 적은 1개 정도일 가능성이 있습니다.",
+        "en": "Some planets in the solar system have unusual rotational dynamics — their rotation axis is greatly tilted (e.g., Uranus) or their rotation direction differs (e.g., Venus). If you apply these exceptions to orbit as well, there is a possibility that the number in the same direction as Earth is very few, around 1."
+      },
+      "counter_correct": {
+        "ko": "금성처럼 회전 동역학이 독특한 사례가 알려져 있는데, 이런 특이성이 자전뿐 아니라 '공전'에도 적용된다면 같은 방향 행성의 수가 훨씬 적어질 가능성을 한 번 짚어볼 만합니다.",
+        "en": "Cases with unusual rotational dynamics, like Venus, are known, and it is worth examining the possibility that, if this peculiarity applies not only to rotation but also to \"orbit,\" the number of planets in the same direction would be far fewer."
+      },
+      "counter_distractor": {
+        "ko": "금성의 특수성은 자전 방향에 있는 것이지 공전 방향이 아니라, '공전' 기준으로는 모든 행성이 같은 방향이라는 천체역학의 표준 결론과 어긋납니다.",
+        "en": "Venus's peculiarity lies in its rotation direction, not its orbital direction, so by the standard of \"orbit\" it contradicts the standard conclusion of celestial mechanics that all planets orbit in the same direction."
+      }
+    },
+    "21": {
+      "supporting_correct": {
+        "ko": "생활 공간이 줄면 같은 자원에 의존하는 개체들 사이의 접촉 빈도가 증가해 경쟁이 강해집니다. 자원이 한정된 상태에서 경쟁이 격화되면 일부 개체가 도태되어 개체군의 크기가 줄어듭니다. 생태학에서 잘 알려진 밀도 의존적 효과입니다.",
+        "en": "When living space shrinks, the frequency of contact among individuals depending on the same resources increases, and competition intensifies. When competition intensifies under limited resources, some individuals are eliminated and the size of the population decreases. This is a well-known density-dependent effect in ecology."
+      },
+      "supporting_distractor": {
+        "ko": "공간이 좁아지면 일부 개체가 다른 곳으로 분산되거나 휴면 상태로 들어가, 결과적으로 활동적인 개체 수가 줄어 겉으로는 경쟁의 강도가 약해질 수 있습니다. 동시에 분산·이주 과정에서 손실되는 개체가 많아 전체 개체군은 감소한다는 그림이 가능합니다.",
+        "en": "When space narrows, some individuals disperse elsewhere or enter dormancy, so the number of active individuals decreases and, on the surface, the intensity of competition may weaken. At the same time, a picture is possible in which many individuals are lost during dispersal and migration, so the overall population decreases."
+      },
+      "counter_correct": {
+        "ko": "공간이 줄면 경쟁이 강해진다는 일반화가 모든 종에 적용되는지, 사회적 종이나 협력 종의 경우 다른 양상이 나오지는 않는지 짚어볼 만합니다.",
+        "en": "It is worth examining whether the generalization that less space means stronger competition applies to all species, or whether a different pattern emerges for social or cooperative species."
+      },
+      "counter_distractor": {
+        "ko": "공간이 줄어들면 자원당 개체 밀도가 올라 경쟁이 약해지기 어렵습니다. 경쟁이 약해진다는 전제가 생태학의 표준 예측과 어긋납니다.",
+        "en": "When space shrinks, the density of individuals per resource rises, making it hard for competition to weaken. The premise that competition weakens contradicts the standard prediction of ecology."
+      }
+    },
+    "22": {
+      "supporting_correct": {
+        "ko": "과학적 탐구의 표준 절차는 데이터 수집 도구(데이터 기록표·관찰지)를 먼저 마련하는 것입니다. 측정 항목과 기록 형식을 사전에 정의해야 관찰 데이터를 일관되게 수집할 수 있습니다. 관찰 자체보다 관찰 결과를 기록할 틀의 준비가 선행되어야 합니다.",
+        "en": "The standard procedure of scientific inquiry is to first prepare the tools for data collection (a data-recording table or observation sheet). The items to be measured and the recording format must be defined in advance so that observational data can be collected consistently. The preparation of a framework for recording the observation results must precede the observation itself."
+      },
+      "supporting_distractor": {
+        "ko": "실험의 직접적인 데이터는 결국 전구를 매일 관찰함으로써 얻어집니다. 어떤 기록표가 필요할지는 관찰을 시작하면서 점차 결정될 수 있으므로, 관찰을 가장 먼저 시작하는 것이 실용적이라는 관점이 있습니다.",
+        "en": "The direct data of the experiment is ultimately obtained by observing the light bulbs every day. Since what kind of recording table is needed can be decided gradually as observation begins, there is a perspective that starting observation first is the practical thing to do."
+      },
+      "counter_correct": {
+        "ko": "기록 도구의 사전 준비를 우선해야 할지, 실제 관찰을 먼저 시작하면서 형식을 다듬어 나가는 접근이 더 자연스러운지는 학급 환경에 따라 달라질 수 있습니다.",
+        "en": "Whether the advance preparation of recording tools should take priority, or whether the approach of starting actual observation first and refining the format as you go is more natural, can vary depending on the classroom environment."
+      },
+      "counter_distractor": {
+        "ko": "관찰을 먼저 시작하고 나서 기록 도구를 만드는 방식은 초기 데이터의 일관성을 해쳐 실험 설계 원칙에 맞지 않습니다.",
+        "en": "The approach of starting observation first and then making the recording tools harms the consistency of the early data and does not fit the principles of experimental design."
+      }
+    },
+    "23": {
+      "supporting_correct": {
+        "ko": "변환 단층 경계는 두 판이 서로 스쳐 지나가는 경계로, 마그마가 솟아오를 만한 발산이나 침강이 일어나지 않아 화산 활동이 거의 없습니다. 따라서 같은 지역에서 화산 활동이 함께 관찰된다면 변환 단층이 아니라 발산형이나 수렴형 경계일 가능성이 더 높습니다.",
+        "en": "A transform plate boundary is a boundary where two plates slide past each other, with no divergence or subsidence that would let magma rise, so there is almost no volcanic activity. Therefore, if volcanic activity is also observed in the same region, it is more likely to be a divergent or convergent boundary rather than a transform fault."
+      },
+      "supporting_distractor": {
+        "ko": "변환 단층은 두 판이 서로 다른 종류의 지각으로 구성된 경계에서도 흔히 나타납니다. 양쪽 지각의 밀도가 동일하다면 마찰 양상이 변하면서 변환 단층의 전형적 운동 양상과 어긋날 수 있어, 판단을 재고할 만한 신호가 됩니다.",
+        "en": "Transform faults also commonly appear at boundaries where the two plates are composed of different kinds of crust. If the densities of the crust on both sides are equal, the friction pattern changes and may diverge from the typical motion pattern of a transform fault, so it becomes a signal worth reconsidering the determination over."
+      },
+      "counter_correct": {
+        "ko": "양쪽 지각의 밀도가 같다는 정보 역시 판 경계의 종류·운동 양상과 연결되는 단서일 수 있어, 판단을 재고할 근거로 볼 여지가 있는지 한 번 따져볼 만합니다.",
+        "en": "The information that the densities of the crust on both sides are equal could also be a clue connected to the type of plate boundary and its motion pattern, so it is worth weighing whether there is room to view it as grounds for reconsidering the determination."
+      },
+      "counter_distractor": {
+        "ko": "양쪽 지각의 밀도가 동일하다는 사실 자체는 변환 단층 경계의 분류와 직접적인 모순을 일으키지 않습니다.",
+        "en": "The fact that the densities of the crust on both sides are equal does not, in itself, create a direct contradiction with the classification of a transform plate boundary."
+      }
+    },
+    "24": {
+      "supporting_correct": {
+        "ko": "호랑이의 사냥 기술은 어미와 무리의 행동을 관찰하고 반복적으로 시도하며 습득되는 행동입니다. 일정 기간의 학습 없이는 효율적인 사냥이 어렵기 때문에 전형적인 학습된 행동의 예로 분류됩니다.",
+        "en": "A tiger's hunting skill is a behavior acquired by observing the behavior of its mother and the group and trying repeatedly. Because efficient hunting is difficult without a certain period of learning, it is classified as a typical example of a learned behavior."
+      },
+      "supporting_distractor": {
+        "ko": "쥐가 코요테 같은 포식자로부터 달아나는 행동은 처음에는 본능적이더라도, 어떤 위협이 위험한지를 경험을 통해 강화하고 일반화합니다. 위협의 종류에 따라 도피 반응을 미세 조정하는 점에서 학습된 행동의 측면이 있습니다.",
+        "en": "Even if a mouse's behavior of fleeing from a predator such as a coyote is initially instinctive, it reinforces and generalizes through experience which threats are dangerous. In that it fine-tunes its escape response according to the kind of threat, it has aspects of a learned behavior."
+      },
+      "counter_correct": {
+        "ko": "포식자에 대한 도피 반응도 위협의 종류를 경험으로 학습·강화한다는 점을 고려하면, '학습된 행동'의 범주를 어디까지 둘지에 따라 답이 달라질 수 있습니다.",
+        "en": "Considering that an escape response to a predator also learns and reinforces the kind of threat through experience, the answer can change depending on how far one extends the category of \"learned behavior.\""
+      },
+      "counter_distractor": {
+        "ko": "포식자에 대한 도피 반응은 대표적인 선천적·본능적 행동으로 분류되며, 학습보다는 진화적으로 내장된 반응에 가깝습니다.",
+        "en": "An escape response to a predator is classified as a representative innate, instinctive behavior, closer to an evolutionarily built-in reaction than to learning."
+      }
+    },
+    "25": {
+      "supporting_correct": {
+        "ko": "좋은 전도체였다면 뜨거운 금속 블록의 열이 블록 A를 통해 빠르게 전달되어 블록 A 표면도 곧 뜨거워졌을 것입니다. 몇 분이 지나도 블록 A가 뜨거워지지 않았다는 관찰은 블록 A의 열전도율이 매우 낮음을 의미합니다.",
+        "en": "If it were a good conductor, the heat of the hot metal block would have been transmitted quickly through block A, and the surface of block A would soon have become hot too. The observation that block A did not get hot even after several minutes means that the thermal conductivity of block A is very low."
+      },
+      "supporting_distractor": {
+        "ko": "블록 A가 좋은 전도체라면 받은 열을 곧바로 외부로 발산하거나 손가락 쪽으로 전달하면서 블록 자체의 온도는 안정 상태로 유지될 수 있습니다. 빠른 열 분산이 표면 온도 상승을 억제하는 시나리오가 가능합니다.",
+        "en": "If block A were a good conductor, it could dissipate the received heat outward right away or transfer it toward the finger, keeping the block's own temperature in a steady state. A scenario is possible in which rapid heat dispersion suppresses the rise in surface temperature."
+      },
+      "counter_correct": {
+        "ko": "'뜨거워지지 않는다'는 관찰만으로 단정짓기에는, 측정 시간(몇 분)이 충분히 길었는지 한 번 확인해 볼 만합니다.",
+        "en": "To conclude solely from the observation that it \"does not get hot,\" it is worth checking whether the measurement time (several minutes) was sufficiently long."
+      },
+      "counter_distractor": {
+        "ko": "좋은 전도체였다면 손가락 쪽으로의 열 전달도 빨라 손가락이 뜨거움을 느꼈을 가능성이 높으므로, '뜨거워지지 않는다'는 관찰과 맞지 않습니다.",
+        "en": "If it were a good conductor, heat transfer toward the finger would also be fast and the finger would likely have felt heat, which does not match the observation that it \"does not get hot.\""
+      }
+    }
+  }
+}

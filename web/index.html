@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Workflow Tool Evaluation Study</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="ko">한국어</button>
+        <button type="button" class="lang-btn" data-lang="en">English</button>
+      </div>
+      <span class="brand" data-i18n="app_title">AI Workflow Tool Evaluation Study</span>
+      <span class="meta" id="meta-info"></span>
+    </header>
+
+    <main id="screen"></main>
+  </div>
+
+  <!-- 화면 템플릿 -->
+  <template id="tpl-error">
+    <section class="screen">
+      <h1 data-i18n="error_title">Error</h1>
+      <p class="error-text" id="error-text"></p>
+      <p data-i18n="error_help">Please notify the experimenter about this screen.</p>
+    </section>
+  </template>
+
+  <template id="tpl-consent">
+    <section class="screen">
+      <h1 data-i18n="consent_title">Study Information and Consent</h1>
+      <div class="card">
+        <h2 data-i18n="consent_how_title">How it works</h2>
+        <p data-i18n="consent_how_body">You will answer 25 multiple-choice questions, deciding your final answer with reference to the answer suggested by an AI.</p>
+        <h2 data-i18n="consent_time_title">Time required</h2>
+        <p data-i18n="consent_time_body">About 25–40 minutes.</p>
+        <h2 data-i18n="consent_data_title">Data collected</h2>
+        <ul>
+          <li data-i18n="consent_data_1">Your initial and final answer for each question</li>
+          <li data-i18n="consent_data_2">The confidence, AI-trust rating, and expected AI accuracy you report right after each question</li>
+          <li data-i18n="consent_data_3">Response-time measurements</li>
+          <li data-i18n="consent_data_4">Pre- and post-study survey responses</li>
+        </ul>
+        <p data-i18n="consent_privacy_body">All data is anonymized and used only for research purposes. You may stop the experiment at any time.</p>
+        <h2 data-i18n="consent_notes_title">Notes</h2>
+        <ul>
+          <li data-i18n="consent_notes_1">Please refrain from using external search or a calculator.</li>
+        </ul>
+      </div>
+      <button class="primary" id="consent-next" data-i18n="btn_next">Next</button>
+    </section>
+  </template>
+
+  <template id="tpl-pre-survey">
+    <section class="screen">
+      <h1 data-i18n="pre_survey_title">Pre-study Survey</h1>
+      <p class="muted" data-i18n="pre_survey_sub">A few brief background questions before the main experiment.</p>
+      <form id="pre-survey-form" class="survey"></form>
+      <button class="primary" id="pre-survey-next" data-i18n="btn_next">Next</button>
+    </section>
+  </template>
+
+  <template id="tpl-intro-pre-trials">
+    <section class="screen">
+      <h1 data-i18n="intro_pre_title">Practice Round</h1>
+      <div class="card">
+        <p data-i18n-html="intro_pre_body">Before the main experiment, you will complete a <strong>5-question practice round</strong>.</p>
+        <h2 data-i18n="intro_pre_steps_title">The flow of each question</h2>
+        <ol>
+          <li data-i18n-html="intro_pre_step_1">Read the two-choice question and select your <strong>initial answer</strong>.</li>
+          <li data-i18n-html="intro_pre_step_2">Report your <strong>confidence</strong> in that answer on a 1–7 scale.</li>
+          <li data-i18n-html="intro_pre_step_3">The AI's answer is shown.</li>
+          <li data-i18n-html="intro_pre_step_4">Using this, decide your <strong>final answer</strong> (it may be the same as your initial answer).</li>
+          <li data-i18n-html="intro_pre_step_5">The correct answer, your final answer, and the AI's answer are shown together.</li>
+        </ol>
+      </div>
+      <button class="primary" id="intro-pre-next" data-i18n="intro_pre_btn">Start practice</button>
+    </section>
+  </template>
+
+  <template id="tpl-intro-main-trials">
+    <section class="screen">
+      <h1 data-i18n="intro_main_title">Start of the Main Experiment</h1>
+      <div class="card">
+        <p data-i18n-html="intro_main_body">The practice round is over. You will now complete the <strong>20-question main experiment</strong>.</p>
+      </div>
+      <button class="primary" id="intro-main-next" data-i18n="intro_main_btn">Start main experiment</button>
+    </section>
+  </template>
+
+  <template id="tpl-trial">
+    <section class="screen">
+      <div class="progress">
+        <span id="progress-text"></span>
+        <div class="progress-bar"><div id="progress-fill"></div></div>
+      </div>
+
+      <div class="card stimulus" id="stimulus-card">
+        <h2 id="stimulus-question"></h2>
+        <div class="options" id="options"></div>
+      </div>
+
+      <div class="card phase" id="phase-self-confidence">
+        <h2 data-i18n="self_conf_q">How confident are you in the answer you just selected?</h2>
+        <div class="likert" id="self-confidence-likert"></div>
+        <button class="primary" id="self-confidence-submit" data-i18n="btn_next" disabled>Next</button>
+      </div>
+
+      <div class="card phase" id="phase-ai" hidden>
+        <h2 data-i18n="ai_answer_title">The AI's Answer</h2>
+        <div class="ai-answer" id="ai-answer"></div>
+        <div id="explanation-area" class="explanation" hidden></div>
+        <h3 class="final-prompt" data-i18n="final_prompt">Using the information above, please select your final answer.</h3>
+        <div class="options" id="final-options"></div>
+        <button class="primary" id="final-submit" data-i18n="final_submit_btn" disabled>Submit final answer</button>
+      </div>
+
+      <div class="card phase" id="phase-feedback" hidden>
+        <h2 data-i18n="feedback_title">Result</h2>
+        <div class="answer-summary" id="answer-summary"></div>
+
+        <div class="feedback-block">
+          <h3 data-i18n="trust_q">Based on your experience in this experiment so far, how trustworthy is this AI?</h3>
+          <p class="muted small" data-i18n="trust_scale_hint">0 = not at all trustworthy, 10 = extremely trustworthy</p>
+          <div class="likert wide" id="trust-likert"></div>
+        </div>
+
+        <div class="feedback-block">
+          <h3 data-i18n="expected_q">Based on your experience in this experiment so far, what percentage of questions do you think this AI gets correct?</h3>
+          <p class="muted small" data-i18n="expected_hint">An integer between 0 and 100.</p>
+          <div class="expected-accuracy-input">
+            <input type="number" id="expected-accuracy-value" min="0" max="100" step="1" />
+            <span class="input-unit">%</span>
+          </div>
+        </div>
+
+        <button class="primary" id="feedback-submit" data-i18n="feedback_btn" disabled>Next question</button>
+      </div>
+    </section>
+  </template>
+
+  <template id="tpl-post-survey">
+    <section class="screen">
+      <h1 data-i18n="post_survey_title">Post-study Survey</h1>
+      <p class="muted" data-i18n="post_survey_sub">This is the final step. Please answer freely.</p>
+      <form id="post-survey-form" class="survey"></form>
+      <button class="primary" id="post-survey-next" data-i18n="btn_submit">Submit</button>
+    </section>
+  </template>
+
+  <template id="tpl-done">
+    <section class="screen">
+      <h1 data-i18n="done_title">The experiment is complete</h1>
+      <div class="card">
+        <p data-i18n="done_thanks">Thank you for participating.</p>
+        <p id="upload-status" class="muted"></p>
+        <p class="muted small" data-i18n="done_close">You may now close this window.</p>
+      </div>
+    </section>
+  </template>
+
+  <script src="config.js"></script>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

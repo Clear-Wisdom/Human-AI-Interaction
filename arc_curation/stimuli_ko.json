@@ -1,0 +1,314 @@
+{
+  "meta": {
+    "source": "stimuli_en.json (allenai/ai2_arc / ARC-Challenge / test)",
+    "seed": 20260518,
+    "n_total": 25,
+    "per_label": {"A": 7, "B": 6, "C": 6, "D": 6},
+    "filter": "A/B/C/D 4-option only",
+    "sampling": "farthest-point (max-min) over TF-IDF cosine, label-quota-constrained",
+    "translation_policy": "전체 한국어 번역 + 핵심 과학 용어는 원어 괄호 병기. 번역자: Claude. 본 실험 사용 전 연구자 검토 필요.",
+    "known_issues": "#9 영문 원문에 'a 0.15 kg baseball at 43 40 m/s' 오타. 한국어 번역은 40 m/s로 정정."
+  },
+  "stimuli": [
+    {
+      "stim_idx": 1,
+      "arc_id": "NCEOGA_2013_5_20",
+      "question": "다음 중 자녀가 부모 한 명 또는 양쪽으로부터 유전받지 않는 특성은 어느 것인가?",
+      "options": {
+        "A": "주근깨",
+        "B": "헤어 스타일",
+        "C": "눈동자 색깔",
+        "D": "보조개"
+      },
+      "answer_key": "B"
+    },
+    {
+      "stim_idx": 2,
+      "arc_id": "MCAS_2000_4_36",
+      "question": "다음 중 운송(transportation)의 경로(pathway)가 아닌 것은 어느 것인가?",
+      "options": {
+        "A": "라디오 송신탑",
+        "B": "도로",
+        "C": "활주로",
+        "D": "송유관(pipeline)"
+      },
+      "answer_key": "A"
+    },
+    {
+      "stim_idx": 3,
+      "arc_id": "Mercury_7116288",
+      "question": "식물 내 광합성 세포(photosynthetic cell)의 주된 기능은 무엇인가?",
+      "options": {
+        "A": "산소를 이산화탄소로 바꾸는 것",
+        "B": "당(sugar)을 분해해 사용 가능한 화학물질로 만드는 것",
+        "C": "햇빛의 에너지를 식량 에너지로 전환하는 것",
+        "D": "이산화탄소가 식물 안으로 통과하도록 하는 것"
+      },
+      "answer_key": "C"
+    },
+    {
+      "stim_idx": 4,
+      "arc_id": "MCAS_2004_9_15-v1",
+      "question": "다음 중 유압(hydraulic) 시스템과 공압(pneumatic) 시스템의 주된 차이점은 무엇인가?",
+      "options": {
+        "A": "유압 시스템은 압력을 받지만 공압 시스템은 그렇지 않다.",
+        "B": "유압 시스템은 액체를, 공압 시스템은 기체를 사용한다.",
+        "C": "유압 시스템은 개방계이고, 공압 시스템은 폐쇄계이다.",
+        "D": "유압 시스템은 흐르는 유체를, 공압 시스템은 정지한 유체를 다룬다."
+      },
+      "answer_key": "B"
+    },
+    {
+      "stim_idx": 5,
+      "arc_id": "Mercury_400440",
+      "question": "아래에 표시된 반응의 생성물은 무엇인가? HCl + NaOH →",
+      "options": {
+        "A": "Na + Cl₂",
+        "B": "NaCl + OH",
+        "C": "NaOH + Cl",
+        "D": "NaCl + H₂O"
+      },
+      "answer_key": "D"
+    },
+    {
+      "stim_idx": 6,
+      "arc_id": "Mercury_407327",
+      "question": "한 물리학자가 자동차가 경사로를 점프하기 위해 도달해야 할 속도를 알아내려 한다. 그는 세 번의 시행(trial)을 수행하는데, 두 번째와 세 번째 시행에서는 자동차의 속도를 시속 20마일씩 증가시킨다. 그가 속도를 변화시킬 때 조사(investigate)하고 있는 것은 무엇인가?",
+      "options": {
+        "A": "통제 변인(control)",
+        "B": "가설 진술(hypothesis statement)",
+        "C": "종속(반응) 변인 (dependent variable)",
+        "D": "독립(조작) 변인 (independent variable)"
+      },
+      "answer_key": "D"
+    },
+    {
+      "stim_idx": 7,
+      "arc_id": "Mercury_SC_400402",
+      "question": "다음 중 가장 자주 발생하는 자연 현상은 어느 것인가?",
+      "options": {
+        "A": "일출",
+        "B": "춘분 또는 추분 (equinox)",
+        "C": "보름달",
+        "D": "일식 (solar eclipse)"
+      },
+      "answer_key": "A"
+    },
+    {
+      "stim_idx": 8,
+      "arc_id": "Mercury_7201775",
+      "question": "세포막(cell membrane)의 어느 구성 요소가 분자를 세포 안으로 능동수송(active transport)하는 기능을 하는가?",
+      "options": {
+        "A": "탄수화물 (carbohydrate)",
+        "B": "세포질 (cytoplasm)",
+        "C": "인지질 (phospholipid)",
+        "D": "단백질"
+      },
+      "answer_key": "D"
+    },
+    {
+      "stim_idx": 9,
+      "arc_id": "MCAS_2006_9_43",
+      "question": "한 투수가 0.15 kg 야구공을 초속 40미터(40 m/s)로 포수를 향해 던진다. 공이 40 m/s로 움직일 때 야구공의 운동량(momentum)은 얼마인가?",
+      "options": {
+        "A": "0.025 kg·m/s",
+        "B": "3.8 kg·m/s",
+        "C": "6.0 kg·m/s",
+        "D": "270 kg·m/s"
+      },
+      "answer_key": "C"
+    },
+    {
+      "stim_idx": 10,
+      "arc_id": "Mercury_7271128",
+      "question": "DNA에서 사이토신(cytosine)의 상보적(complementary) 염기는 무엇인가?",
+      "options": {
+        "A": "우라실 (uracil)",
+        "B": "타이민 (thymine)",
+        "C": "구아닌 (guanine)",
+        "D": "아데닌 (adenine)"
+      },
+      "answer_key": "C"
+    },
+    {
+      "stim_idx": 11,
+      "arc_id": "MCAS_1999_8_5",
+      "question": "트럭의 서스펜션(suspension) 시스템에 포함되는 것은 무엇인가?",
+      "options": {
+        "A": "엔진과 카뷰레터(carburetor)",
+        "B": "바퀴와 차축(axle)",
+        "C": "브레이크와 머플러(muffler)",
+        "D": "운전대와 속도계"
+      },
+      "answer_key": "B"
+    },
+    {
+      "stim_idx": 12,
+      "arc_id": "MCAS_2005_8_6",
+      "question": "뉴잉글랜드(New England)의 산악 지역에서 산호초, 물고기, 그리고 기타 온수성 해양 생물의 화석이 발견되었다. 이러한 일이 어떻게 일어났는지를 가장 잘 설명하는 것은 다음 중 무엇인가?",
+      "options": {
+        "A": "이 지역의 기후와 지질이 오랜 시간에 걸쳐 변화했다.",
+        "B": "이 생물들은 한때 추운 기후에 더 잘 적응했었다.",
+        "C": "화석화 과정이 원래의 물질을 크게 변화시켰다.",
+        "D": "청소동물(scavenger)들이 이 생물들의 사체를 더 높은 지역으로 옮겼다."
+      },
+      "answer_key": "A"
+    },
+    {
+      "stim_idx": 13,
+      "arc_id": "Mercury_7024465",
+      "question": "프라이팬 손잡이는 종종 고무로 코팅되는데, 이는 고무가 무엇을 제공하기 때문인가?",
+      "options": {
+        "A": "열 절연(heat insulation)",
+        "B": "전기 전도",
+        "C": "낮은 녹는점",
+        "D": "들러붙지 않는(nonstick) 표면"
+      },
+      "answer_key": "A"
+    },
+    {
+      "stim_idx": 14,
+      "arc_id": "MCAS_2006_9_12",
+      "question": "플라스틱 막대가 모피(fur) 조각으로 문지른 뒤 음전하를 띠게 되는 이유는 무엇인가?",
+      "options": {
+        "A": "모피가 양성자(proton)를 막대에 넘겨준다.",
+        "B": "막대가 전자(electron)를 공기에 넘겨준다.",
+        "C": "모피가 막대로부터 양성자를 얻는다.",
+        "D": "막대가 모피로부터 전자를 얻는다."
+      },
+      "answer_key": "D"
+    },
+    {
+      "stim_idx": 15,
+      "arc_id": "Mercury_7085225",
+      "question": "퇴적물(sediment) 한 층이 해저에 쌓인 뒤, 퇴적암(sedimentary rock) 형성의 다음 단계는 무엇인가?",
+      "options": {
+        "A": "가열",
+        "B": "매몰 (burying — 다른 퇴적물에 의해 덮임)",
+        "C": "침식",
+        "D": "풍화"
+      },
+      "answer_key": "B"
+    },
+    {
+      "stim_idx": 16,
+      "arc_id": "Mercury_7215845",
+      "question": "알루미늄 나사와 강철 나사를 분리하려는 학생에게 가장 유용한 도구는 다음 중 어느 것인가?",
+      "options": {
+        "A": "큰 깔때기",
+        "B": "거름망 (screen filter)",
+        "C": "말굽 자석",
+        "D": "돋보기"
+      },
+      "answer_key": "C"
+    },
+    {
+      "stim_idx": 17,
+      "arc_id": "MCAS_2003_8_11",
+      "question": "구리(copper)는 전선에 사용되는 원소이다. 구리의 특성을 유지하면서도 가장 작은 단위는 무엇인가?",
+      "options": {
+        "A": "원자 (atom)",
+        "B": "전자 (electron)",
+        "C": "원자핵 (nucleus)",
+        "D": "양성자 (proton)"
+      },
+      "answer_key": "A"
+    },
+    {
+      "stim_idx": 18,
+      "arc_id": "Mercury_7175875",
+      "question": "한 천문학자가 운석 충돌 이후 어떤 행성의 자전(rotation)이 더 빨라진 것을 관찰했다. 이 자전 증가의 가장 가능성 있는 효과는 다음 중 무엇인가?",
+      "options": {
+        "A": "행성의 밀도가 감소할 것이다.",
+        "B": "행성의 1년이 더 길어질 것이다.",
+        "C": "행성의 하루가 더 짧아질 것이다.",
+        "D": "행성의 중력이 더 강해질 것이다."
+      },
+      "answer_key": "C"
+    },
+    {
+      "stim_idx": 19,
+      "arc_id": "MCAS_2006_8_1",
+      "question": "기체 교환(gas exchange), 횡격막(diaphragm), 들이마시기(inhale)라는 용어는 인체의 어느 계통(system)과 가장 밀접하게 관련되는가?",
+      "options": {
+        "A": "순환계 (circulatory)",
+        "B": "소화계 (digestive)",
+        "C": "배설계 (excretory)",
+        "D": "호흡계 (respiratory)"
+      },
+      "answer_key": "D"
+    },
+    {
+      "stim_idx": 20,
+      "arc_id": "Mercury_412463",
+      "question": "태양 주위를 공전(orbit)하는 행성은 총 8개이다. 나머지 행성 중 몇 개가 지구와 같은 방향으로 공전하는가?",
+      "options": {
+        "A": "0개",
+        "B": "1개",
+        "C": "4개",
+        "D": "7개"
+      },
+      "answer_key": "D"
+    },
+    {
+      "stim_idx": 21,
+      "arc_id": "NCEOGA_2013_8_15",
+      "question": "생활 공간이 줄어들 때 개체군(population)과 경쟁(competition)에는 어떤 일이 일어나는가?",
+      "options": {
+        "A": "개체군이 늘어나고 경쟁이 심해진다.",
+        "B": "경쟁이 강해지면서 개체군은 줄어든다.",
+        "C": "경쟁이 줄어들면서 개체군이 늘어난다.",
+        "D": "경쟁이 약해지고 개체군이 줄어든다."
+      },
+      "answer_key": "B"
+    },
+    {
+      "stim_idx": 22,
+      "arc_id": "Mercury_SC_407400",
+      "question": "한 학급이 어느 브랜드의 전구가 가장 오래 가는지 알아보는 실험(investigation)을 계획한다. 다음 중 가장 먼저 와야 할 단계는 무엇인가?",
+      "options": {
+        "A": "실험을 반복한다.",
+        "B": "결과 보고서를 작성한다.",
+        "C": "데이터 기록용 표를 만든다.",
+        "D": "전구를 매일 관찰한다."
+      },
+      "answer_key": "C"
+    },
+    {
+      "stim_idx": 23,
+      "arc_id": "Mercury_7234308",
+      "question": "한 과학자가 지진이 발생하는 긴 영역을 지도화한 뒤, 그 지역이 변환 단층 경계(transform plate boundary)라고 판단했다. 이 판단을 재고하게 만들 증거는 다음 중 무엇인가?",
+      "options": {
+        "A": "그 지역에서 화산 활동(volcanism)도 함께 나타난다.",
+        "B": "그 지역의 진원지가 얕은 깊이에서 발생한다.",
+        "C": "그 지역은 퇴적물에 광범위한 단층 활동을 보인다.",
+        "D": "그 지역의 양쪽에서 동일한 지각 밀도가 발견된다."
+      },
+      "answer_key": "A"
+    },
+    {
+      "stim_idx": 24,
+      "arc_id": "Mercury_SC_400578",
+      "question": "다음 중 학습된 행동(learned behavior)의 예는 어느 것인가?",
+      "options": {
+        "A": "호랑이가 사슴을 사냥한다.",
+        "B": "쥐가 코요테로부터 달아난다.",
+        "C": "연어가 강을 거슬러 이동한다.",
+        "D": "딱따구리가 곤충을 잡기 위해 나무를 쪼아 댄다."
+      },
+      "answer_key": "A"
+    },
+    {
+      "stim_idx": 25,
+      "arc_id": "LEAP__5_10312",
+      "question": "안토니아(Antonia)는 블록 A의 성질을 시험하고 있다. • 그녀는 블록 A를 뜨거운 금속 블록 위에 올린 뒤, 손가락으로 블록 A를 만진다. • 손가락을 몇 분 동안 블록 A 위에 올려놓아도, 블록 A는 여전히 뜨거워지지 않는다. 안토니아가 블록 A에 대해 내릴 수 있는 결론은 무엇인가?",
+      "options": {
+        "A": "좋은 전도체(good conductor)이다.",
+        "B": "나쁜 전도체(poor conductor)이다.",
+        "C": "강한 자성을 띤다.",
+        "D": "자성이 없다."
+      },
+      "answer_key": "B"
+    }
+  ]
+}
